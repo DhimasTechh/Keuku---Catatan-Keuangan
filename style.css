@@ -112,8 +112,18 @@ body {
   /* Show Mobile Topbar */
   .mobile-topbar {
     display: flex;
-    justify-content: center;
-    position: relative;
+    /* justify-content: center; */
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 60px;
+    background-color: #212529;
+    color: white;
+    padding: 0 1rem;
+    z-index: 1030;
+    align-items: center;
+    justify-content: space-between;
   }
 
   /* Hamburger Position */
@@ -135,7 +145,7 @@ body {
   .sidebar {
     position: fixed;
     left: -250px;
-    top: 0;
+    top: 60px;
     width: 250px;
     height: 100vh;
     transition: left 0.3s ease-in-out;

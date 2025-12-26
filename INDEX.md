@@ -67,10 +67,10 @@
 
 ### 🔒 Data Management
 
-- [x] localStorage persistence
-- [x] Auto-save after each action
-- [x] Data load on page load
-- [x] Clear all data option
+- [x] MySQL (server-side) persistence via `db_keuku` and tabel `riwayat`
+- [x] Insert operations via POST to PHP (`btnSimpan`)
+- [x] Delete operations via server-side GET/POST (`?aksi=hapus`, `?aksi=hapus_semua`)
+- [x] Clear all data option (TRUNCATE) — server-side and permanent
 
 ---
 
@@ -78,7 +78,7 @@
 
 ```
 project/
-├── 📄 index.html                (Original, 400 lines)
+├── 📄 index.php                 (Main entry, ~400 lines)
 ├── 📄 index_documented.html     (With full documentation)
 ├── 🎨 style.css                 (Original, 152 lines)
 ├── 🎨 style_documented.css      (With full documentation)
@@ -94,7 +94,7 @@ project/
 
 **For Production:**
 
-- ✅ Use `index.html`, `style.css`, `script.js`
+- ✅ Use `index.php`, `style.css`, `script.js` (PHP + MySQL stack)
 
 **For Learning/Maintenance:**
 
@@ -109,15 +109,15 @@ project/
 ## 🔄 Data Flow
 
 ```
-User Input (Form)
+User fills form (client)
     ↓
-JavaScript Handler
+Form POST to `index.php` (server)
     ↓
-addTransaction() / editTransaction() / deleteTransaction()
+PHP validates and INSERT into MySQL (`riwayat`)
     ↓
-Update transactions array
+Server redirects back to `index.php` → page reloads and reads DB
     ↓
-saveData() → localStorage
+UI updated from server-rendered data (PHP + JS for charts)
     ↓
 refreshAll()
     ├── renderSummary()   → Update cards + warning
